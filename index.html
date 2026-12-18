@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>番茄鐘</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, sans-serif;
+      background: #111827;
+      color: #f9fafb;
+    }
+    .box {
+      text-align: center;
+      padding: 32px;
+      border-radius: 16px;
+      background: #1f2937;
+      width: 260px;
+    }
+    #time {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin: 16px 0 24px;
+      font-variant-numeric: tabular-nums;
+    }
+    button {
+      padding: 10px 16px;
+      margin: 0 4px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    #toggle { background: #38bdf8; color: #082f49; font-weight: 600; }
+    #reset { background: #374151; color: #f9fafb; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div>專注番茄鐘</div>
+    <div id="time">25:00</div>
+    <button id="toggle" type="button">開始</button>
+    <button id="reset" type="button">重設</button>
+  </div>
+
+  <script>
+    const DEFAULT_SEC = 25 * 60;
+    let left = DEFAULT_SEC;
+    let timer = null;
+
+    const timeEl = document.getElementById("time");
+    const toggleBtn = document.getElementById("toggle");
+
+    function render() {
+      const m = String(Math.floor(left / 60)).padStart(2, "0");
+      const s = String(left % 60).padStart(2, "0");
+      timeEl.textContent = `${m}:${s}`;
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+        toggleBtn.textContent = "開始";
+        return;
+      }
+      toggleBtn.textContent = "暫停";
+      timer = setInterval(() => {
+        if (left > 0) {
+          left--;
+          render();
+        } else {
+          clearInterval(timer);
+          timer = null;
+          toggleBtn.textContent = "開始";
+          alert("時間到！");
+        }
+      }, 1000);
+    });
+
+    document.getElementById("reset").addEventListener("click", () => {
+      clearInterval(timer);
+      timer = null;
+      left = DEFAULT_SEC;
+      toggleBtn.textContent = "開始";
+      render();
+    });
+  </script>
+</body>
+</html>
